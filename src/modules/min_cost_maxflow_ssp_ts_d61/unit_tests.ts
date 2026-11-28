@@ -1,0 +1,13 @@
+import { assert } from "./errors.js";
+import * as Core from "./core.js";
+import { checkNonNeg } from "./validation.js";
+checkNonNeg(1);
+const mcf = new Core.MinCostMaxFlow(4);
+mcf.addEdge(0, 1, 2, 1);
+mcf.addEdge(0, 2, 2, 2);
+mcf.addEdge(1, 2, 1, 1);
+mcf.addEdge(1, 3, 1, 3);
+mcf.addEdge(2, 3, 2, 1);
+const r = mcf.minCostFlow(0, 3);
+assert.equal(r.flow, 3);
+assert.equal(r.cost, 10);
