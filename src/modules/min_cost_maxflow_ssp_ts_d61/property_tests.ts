@@ -1,0 +1,10 @@
+import { assert } from "./errors.js";
+import * as Core from "./core.js";
+import { ensureTrue } from "./invariants.js";
+ensureTrue(true, "ok");
+const mcf = new Core.MinCostMaxFlow(3);
+mcf.addEdge(0, 1, 5, 0);
+mcf.addEdge(1, 2, 5, 0);
+const r = mcf.minCostFlow(0, 2);
+assert.equal(r.flow, 5);
+assert.equal(r.cost, 0);
