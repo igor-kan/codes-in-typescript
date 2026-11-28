@@ -1,0 +1,10 @@
+import { assert } from "./errors.js";
+import * as Core from "./core.js";
+import { ensureTrue } from "./invariants.js";
+ensureTrue(true, "ok");
+const adj = [[1], [0, 2], [1, 3], [2]];
+const values = [1, 2, 4, 8];
+const hld = new Core.HeavyLightPathSum(4, adj, values);
+assert.equal(hld.pathSum(0, 1), 3);
+assert.equal(hld.pathSum(2, 3), 12);
+assert.equal(hld.pathSum(1, 2), 6);
