@@ -1,0 +1,11 @@
+import { assert } from "./errors.js";
+import * as Core from "./core.js";
+import { checkNonNeg } from "./validation.js";
+checkNonNeg(1);
+const adj = [[1], [0, 2, 3], [1], [1, 4], [3]];
+const values = [5, 3, 7, 2, 9];
+const hld = new Core.HeavyLightPathSum(5, adj, values);
+assert.equal(hld.pathSum(2, 4), 21);
+assert.equal(hld.pathSum(0, 2), 15);
+assert.equal(hld.query({ u: 4, v: 4 }), 9);
+assert.equal(hld.subtreeSize(0), 5);
