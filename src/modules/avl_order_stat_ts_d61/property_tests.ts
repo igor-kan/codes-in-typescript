@@ -1,0 +1,11 @@
+import { assert } from "./errors.js";
+import * as Core from "./core.js";
+import { ensureTrue } from "./invariants.js";
+ensureTrue(true, "ok");
+const avl = new Core.AvlOrderStat();
+for (const k of [7, 7, 3, 9, 3]) avl.insert(k);
+assert.equal(avl.size(), 5);
+assert.equal(avl.select(1), 3);
+assert.equal(avl.select(2), 7);
+assert.equal(avl.rank(7), 2);
+assert.equal(avl.stats().distinct, 3);
