@@ -1,0 +1,11 @@
+import { assert } from "./errors.js";
+import * as Core from "./core.js";
+import { checkNonNeg } from "./validation.js";
+checkNonNeg(1);
+const sixty = Core.factorize(360n);
+assert.equal(sixty.factors.join(","), "2,2,2,3,3,5");
+assert.equal(sixty.distinct.join(","), "2,3,5");
+assert.equal(Core.isPrime(97n), true);
+assert.equal(Core.isPrime(91n), false);
+assert.equal(Core.factorize(1n).factors.length, 0);
+assert.equal(Core.factorize(1000000007n).factors[0], 1000000007n);
