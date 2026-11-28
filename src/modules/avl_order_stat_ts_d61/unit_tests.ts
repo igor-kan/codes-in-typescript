@@ -1,0 +1,12 @@
+import { assert } from "./errors.js";
+import * as Core from "./core.js";
+import { checkNonNeg } from "./validation.js";
+checkNonNeg(1);
+const avl = new Core.AvlOrderStat();
+for (const k of [10, 20, 30, 40, 50, 25]) avl.insert(k);
+assert.equal(avl.size(), 6);
+assert.equal(avl.select(0), 10);
+assert.equal(avl.select(2), 25);
+assert.equal(avl.select(5), 50);
+assert.equal(avl.rank(25), 2);
+assert.equal(avl.rank(100), 6);
