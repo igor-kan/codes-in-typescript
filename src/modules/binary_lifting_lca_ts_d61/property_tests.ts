@@ -1,0 +1,10 @@
+import { assert } from "./errors.js";
+import * as Core from "./core.js";
+import { ensureTrue } from "./invariants.js";
+ensureTrue(true, "ok");
+const adj = [[1], [0, 2], [1, 3], [2]];
+const lca = new Core.BinaryLiftingLca(4, adj);
+assert.equal(lca.lca(0, 3), 0);
+assert.equal(lca.lca(3, 2), 2);
+assert.equal(lca.path({ u: 0, v: 3 }), 3);
+assert.equal(lca.distance(2, 2), 0);
