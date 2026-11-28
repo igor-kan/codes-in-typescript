@@ -1,0 +1,10 @@
+import { assert } from "./errors.js";
+import * as Core from "./core.js";
+import { checkNonNeg } from "./validation.js";
+checkNonNeg(1);
+const adj = [[1, 2], [0, 3, 4], [0, 5], [1], [1], [2]];
+const lca = new Core.BinaryLiftingLca(6, adj);
+assert.equal(lca.lca(3, 4), 1);
+assert.equal(lca.lca(3, 5), 0);
+assert.equal(lca.distance(3, 4), 2);
+assert.equal(lca.distance(3, 5), 4);
