@@ -1,0 +1,13 @@
+import { assert } from "./errors.js";
+import * as Core from "./core.js";
+import { checkNonNeg } from "./validation.js";
+checkNonNeg(1);
+const square = Core.hungarian([[4, 1, 3], [2, 0, 5], [3, 2, 2]]);
+assert.equal(square.cost, 5);
+assert.equal(Array.from(square.assign).join(","), "1,0,2");
+const wide = Core.hungarian([[1, 5, 3], [4, 0, 2]]);
+assert.equal(wide.cost, 1);
+assert.equal(Array.from(wide.assign).join(","), "0,1");
+const tall = Core.hungarian([[9], [2], [7]]);
+assert.equal(tall.cost, 2);
+assert.equal(Array.from(tall.assign).join(","), "-1,0,-1");
