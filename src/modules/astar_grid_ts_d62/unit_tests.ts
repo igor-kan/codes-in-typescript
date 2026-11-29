@@ -1,0 +1,13 @@
+import { assert } from "./errors.js";
+import * as Core from "./core.js";
+import { checkNonNeg } from "./validation.js";
+checkNonNeg(1);
+const open = Array.from({ length: 5 }, () => new Array<number>(5).fill(0));
+const direct = Core.astar(open, { row: 0, col: 0 }, { row: 4, col: 4 });
+assert.equal(direct.cost, 8);
+assert.equal(direct.path.length, 9);
+const wall = [[0, 0], [1, 0], [0, 0]];
+const detour = Core.astar(wall, { row: 0, col: 0 }, { row: 2, col: 0 });
+assert.equal(detour.cost, 4);
+const blocked = [[0, 1], [1, 0]];
+assert.equal(Core.astar(blocked, { row: 0, col: 0 }, { row: 1, col: 1 }).cost, -1);
