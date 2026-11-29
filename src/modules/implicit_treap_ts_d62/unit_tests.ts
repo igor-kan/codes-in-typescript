@@ -1,0 +1,12 @@
+import { assert } from "./errors.js";
+import * as Core from "./core.js";
+import { checkNonNeg } from "./validation.js";
+checkNonNeg(1);
+const treap = new Core.ImplicitTreap(12345);
+for (let i = 1; i <= 6; i++) treap.append(i);
+assert.equal(treap.size(), 6);
+assert.equal(treap.rangeSum(1, 3), 9);
+treap.reverseRange(1, 4);
+assert.equal(treap.toArray().join(","), "1,5,4,3,2,6");
+assert.equal(treap.stats().sum, 21);
+assert.equal(treap.rangeSum(0, 5), 21);
