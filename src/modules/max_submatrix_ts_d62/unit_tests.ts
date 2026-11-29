@@ -1,0 +1,15 @@
+import { assert } from "./errors.js";
+import * as Core from "./core.js";
+import { checkNonNeg } from "./validation.js";
+checkNonNeg(1);
+const grid = [[1, 2, -1], [4, -3, 2], [-1, 2, 3]];
+const whole = Core.maxSubmatrix(grid);
+assert.equal(whole.sum, 9);
+assert.equal(whole.top, 0);
+assert.equal(whole.bottom, 2);
+const single = Core.maxSubmatrix([[-5]]);
+assert.equal(single.sum, -5);
+const negatives = Core.maxSubmatrix([[-2, -3], [-4, -1]]);
+assert.equal(negatives.sum, -1);
+assert.equal(negatives.top, 1);
+assert.equal(negatives.bottom, 1);
