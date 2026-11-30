@@ -1,0 +1,17 @@
+import { assert } from "./errors.js";
+import * as Core from "./core.js";
+import { checkNonNeg } from "./validation.js";
+checkNonNeg(1);
+const wm = new Core.WaveletMatrix([5, 2, 7, 1, 9, 3]);
+assert.equal(wm.kthSmallest(0, 6, 0), 1);
+assert.equal(wm.kthSmallest(0, 6, 3), 5);
+assert.equal(wm.kthSmallest(0, 6, 5), 9);
+assert.equal(wm.kthSmallest(1, 5, 2), 7);
+assert.equal(wm.countLess(0, 6, 5), 3);
+assert.equal(wm.countLess(0, 6, 10), 6);
+assert.equal(wm.summary().size, 6);
+assert.equal(wm.summary().bits >= 4, true);
+const dup = new Core.WaveletMatrix([4, 4, 1, 1, 4]);
+assert.equal(dup.kthSmallest(0, 5, 0), 1);
+assert.equal(dup.kthSmallest(0, 5, 4), 4);
+assert.equal(dup.countLess(0, 5, 4), 2);
