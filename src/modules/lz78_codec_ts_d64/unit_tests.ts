@@ -1,0 +1,17 @@
+import { assert } from "./errors.js";
+import * as Core from "./core.js";
+import { checkNonNeg } from "./validation.js";
+checkNonNeg(1);
+const text = "TOBEORNOTTOBEORTOBEORNOT";
+const tokens = Core.lz78Encode(text);
+assert.equal(Core.lz78Decode(tokens), text);
+assert.equal(tokens.length > 0, true);
+assert.equal(Core.lz78Encode("").length, 0);
+assert.equal(Core.lz78Decode([]), "");
+assert.equal(Core.lz78Decode(Core.lz78Encode("A")), "A");
+assert.equal(Core.lz78Decode(Core.lz78Encode("ABABABA")), "ABABABA");
+assert.equal(Core.lz78Decode(Core.lz78Encode("aaaaaa")), "aaaaaa");
+const repeated = Core.lz78Encode("abcabcabc");
+assert.equal(repeated.length < "abcabcabc".length, true);
+assert.equal(Core.lz78Stats("abcabcabc").tokens, repeated.length);
+assert.equal(Core.lz78Stats("abc").inputLength, 3);
