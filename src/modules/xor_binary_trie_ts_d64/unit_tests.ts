@@ -1,0 +1,16 @@
+import { assert } from "./errors.js";
+import * as Core from "./core.js";
+import { checkNonNeg } from "./validation.js";
+checkNonNeg(1);
+const trie = new Core.XorBinaryTrie([3, 10, 5, 25, 2, 8]);
+assert.equal(trie.maxXorWith(5), 28);
+assert.equal(trie.maxPairXor(), 28);
+assert.equal(trie.maxXorWith(0), 25);
+assert.equal(trie.summary().size, 6);
+assert.equal(trie.summary().bits, 5);
+const single = new Core.XorBinaryTrie([7]);
+assert.equal(single.maxPairXor(), 0);
+assert.equal(single.maxXorWith(7), 0);
+const empty = new Core.XorBinaryTrie([]);
+assert.equal(empty.summary().size, 0);
+assert.equal(empty.maxPairXor(), 0);
