@@ -1,0 +1,17 @@
+import { assert } from "./errors.js";
+import * as Core from "./core.js";
+import { checkNonNeg } from "./validation.js";
+checkNonNeg(1);
+const report = Core.lyndonFactor("baba");
+assert.equal(report.factors.join(","), "b,ab,a");
+assert.equal(report.count, 3);
+assert.equal(Core.lyndonFactor("").count, 0);
+assert.equal(Core.lyndonFactor("a").factors.join(","), "a");
+assert.equal(Core.lyndonFactor("abcd").factors.join(","), "abcd");
+assert.equal(Core.lyndonFactor("aaaa").factors.join(","), "a,a,a,a");
+assert.equal(Core.isLyndon("a"), true);
+assert.equal(Core.isLyndon("ab"), true);
+assert.equal(Core.isLyndon("ba"), false);
+assert.equal(Core.isLyndon("aa"), false);
+assert.equal(Core.isLyndon("ababb"), true);
+assert.equal(Core.isLyndon(""), false);
