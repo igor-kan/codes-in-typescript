@@ -1,0 +1,17 @@
+import { assert } from "./errors.js";
+import * as Core from "./core.js";
+import { checkNonNeg } from "./validation.js";
+checkNonNeg(1);
+const st = Core.buildSparseTable([4, 2, 7, 1, 3]);
+assert.equal(Core.rangeMin(st, 0, 4), 1);
+assert.equal(Core.rangeMin(st, 0, 1), 2);
+assert.equal(Core.rangeMin(st, 2, 2), 7);
+assert.equal(Core.rangeMin(st, 1, 3), 1);
+assert.equal(Core.rangeMin(st, 3, 4), 1);
+assert.equal(st.levels.length, 3);
+assert.deepEqual(Array.from(st.levels[0]), [4, 2, 7, 1, 3]);
+const single = Core.buildSparseTable([9]);
+assert.equal(Core.rangeMin(single, 0, 0), 9);
+assert.equal(single.levels.length, 1);
+const empty = Core.buildSparseTable([]);
+assert.equal(empty.levels.length, 0);
