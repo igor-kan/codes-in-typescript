@@ -1,0 +1,16 @@
+import { assert } from "./errors.js";
+import * as Core from "./core.js";
+import { checkNonNeg } from "./validation.js";
+checkNonNeg(1);
+const all = Core.rabinKarp("aaaa", "aa");
+assert.equal(all.positions.length, 3);
+assert.deepEqual(all.positions, [0, 1, 2]);
+const repeat = Core.rabinKarp("abcabcabc", "abc");
+assert.deepEqual(repeat.positions, [0, 3, 6]);
+const none = Core.rabinKarp("abcdef", "gh");
+assert.equal(none.positions.length, 0);
+assert.equal(Core.rabinKarp("abc", "").positions.length, 0);
+assert.equal(Core.rabinKarp("ab", "abc").positions.length, 0);
+assert.deepEqual(Core.rabinKarp("needle", "needle").positions, [0]);
+assert.equal(Core.rabinKarp("needle", "needle").hash !== 0, true);
+assert.deepEqual(Core.rabinKarp("banana", "ana").positions, [1, 3]);
