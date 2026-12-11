@@ -1,0 +1,18 @@
+import { assert } from "./errors.js";
+import * as Core from "./core.js";
+import { checkNonNeg } from "./validation.js";
+checkNonNeg(1);
+const classic = Core.longestCommonSubsequence("ABCBDAB", "BDCABA");
+assert.equal(classic.length, 4);
+assert.equal(classic.text.length, 4);
+const identical = Core.longestCommonSubsequence("abc", "abc");
+assert.equal(identical.length, 3);
+assert.equal(identical.text, "abc");
+assert.equal(Core.longestCommonSubsequence("", "x").length, 0);
+assert.equal(Core.longestCommonSubsequence("a", "b").length, 0);
+assert.equal(Core.longestCommonSubsequence("aaaa", "aa").length, 2);
+assert.equal(Core.longestCommonSubsequence("abcd", "abcd").text, "abcd");
+const repeated = Core.longestCommonSubsequence("aaaaaa", "aaa");
+assert.equal(repeated.length, 3);
+assert.equal(repeated.text, "aaa");
+assert.equal(Core.longestCommonSubsequence("x", "").text, "");
