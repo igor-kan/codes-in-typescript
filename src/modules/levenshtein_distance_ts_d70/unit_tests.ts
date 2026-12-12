@@ -1,0 +1,16 @@
+import { assert } from "./errors.js";
+import * as Core from "./core.js";
+import { checkNonNeg } from "./validation.js";
+checkNonNeg(1);
+assert.equal(Core.levenshteinDistance("kitten", "sitting").distance, 3);
+assert.equal(Core.levenshteinDistance("flaw", "lawn").distance, 2);
+assert.equal(Core.levenshteinDistance("abc", "abc").distance, 0);
+assert.equal(Core.levenshteinDistance("abc", "").distance, 3);
+assert.equal(Core.levenshteinDistance("", "abc").distance, 3);
+assert.equal(Core.levenshteinDistance("", "").distance, 0);
+const pair = Core.levenshteinDistance("abc", "yabd");
+assert.equal(pair.distance, 2);
+assert.equal(pair.n, 3);
+assert.equal(pair.m, 4);
+assert.equal(Core.levenshteinDistance("a", "b").distance, 1);
+assert.equal(Core.levenshteinDistance("aa", "a").distance, 1);
