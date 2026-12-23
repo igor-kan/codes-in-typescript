@@ -1,0 +1,10 @@
+import { assert } from "./errors.js";
+import * as Core from "./core.js";
+import { checkNonNeg } from "./validation.js";
+checkNonNeg(1);
+const c = new Core.LruCache<number>(2);
+c.set("a", 1); c.set("b", 2);
+assert.equal(c.get("a"), 1);
+c.set("c", 3);
+assert.equal(c.get("b"), undefined);
+assert.equal(c.get("c"), 3);
